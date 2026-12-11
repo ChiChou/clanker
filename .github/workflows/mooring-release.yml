@@ -1,0 +1,89 @@
+name: Build and release mooring
+
+on:
+  push:
+    branches:
+      - main
+    tags:
+      - "mooring-v[0-9]*.[0-9]*.[0-9]*"
+    paths:
+      - "mooring/**"
+      - ".github/workflows/mooring-release.yml"
+  pull_request:
+    paths:
+      - "mooring/**"
+      - ".github/workflows/mooring-release.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: macos-15
+
+    steps:
+      - name: Check out the tagged source
+        uses: actions/checkout@v6
+
+      - name: Validate the release tag
+        id: version
+        shell: bash
+        run: |
+          version="$(<mooring/VERSION)"
+          if [[ "${GITHUB_REF}" == refs/tags/* ]]; then
+            if [[ ! "${GITHUB_REF_NAME}" =~ ^mooring-v([0-9]+\.[0-9]+\.[0-9]+)$ ]]; then
+              echo "Release tags must use mooring-vMAJOR.MINOR.PATCH." >&2
+              exit 1
+            fi
+            if [[ "${version}" != "${BASH_REMATCH[1]}" ]]; then
+              echo "mooring/VERSION must match the release tag (${BASH_REMATCH[1]})." >&2
+              exit 1
+            fi
+          fi
+          echo "number=${version}" >> "$GITHUB_OUTPUT"
+
+      - name: Build the app
+        working-directory: mooring
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          bash Scripts/setup.sh
+          xcodebuild build \
+            -project Mooring.xcodeproj \
+            -scheme Mooring \
+            -configuration Release \
+            -derivedDataPath build \
+            CODE_SIGN_IDENTITY="-" \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGNING_ALLOWED=NO
+
+      - name: Package the release asset
+        if: startsWith(github.ref, 'refs/tags/')
+        env:
+          VERSION: ${{ steps.version.outputs.number }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive="mooring-${VERSION}-macos.zip"
+          mkdir -p dist
+          ditto -c -k --keepParent "mooring/build/Build/Products/Release/Mooring.app" "dist/${archive}"
+          cd dist
+          shasum -a 256 "${archive}" > "${archive}.sha256"
+
+      - name: Publish the GitHub release
+        if: startsWith(github.ref, 'refs/tags/')
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.version.outputs.number }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if gh release view "${GITHUB_REF_NAME}" >/dev/null 2>&1; then
+            gh release upload "${GITHUB_REF_NAME}" dist/* --clobber
+          else
+            gh release create "${GITHUB_REF_NAME}" dist/* \
+              --generate-notes \
+              --title "mooring v${VERSION}" \
+              --verify-tag
+          fi
