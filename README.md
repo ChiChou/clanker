@@ -11,6 +11,7 @@ A small collection of utilities and apps for macOS and the terminal, written wit
 | [mooring](mooring/) | Manage [iproxy](https://libimobiledevice.org/) instances from the menu bar | Menu bar app | Swift / Xcode | [Build from source](mooring/) |
 | [rec](rec/) | Record a single window as a demo video sized for YouTube, X, TikTok and Reels | macOS app | Swift / SwiftPM | [Build from source](rec/) |
 | [panicroom](panicroom/) | Analyze iOS crash logs with grouping, search and symbolication | macOS app | Swift / SwiftPM | [Build from source](panicroom/) |
+| [appcatch](appcatch/) | Catch IPA files that Apple Configurator downloads and keep local copies | macOS app | Swift / Xcode | [Build from source](appcatch/) |
 
 The macOS apps will join the Homebrew tap once notarization is set up.
 
@@ -30,11 +31,16 @@ Pick a window and record it. Instant mode saves a video cropped for YouTube, X, 
 
 <img src="panicroom/images/dashboard.png" width="720" alt="PanicRoom dashboard with synthetic sample data">
 
+## AppCatch
+
+<img src="appcatch/images/screenshot.png" width="720" alt="AppCatch showing a copied IPA and its context menu">
+
 ## More about each project
 
 - **airdrop**: invoke AirDrop from the command line.
 - **qr**: a tiny dependency-free C tool. It draws QR codes with iTerm2 inline images or the kitty graphics protocol, on macOS, Linux and Windows Terminal.
 - **rec**: record one window as a demo video, ready to post or edited later in Studio mode.
+- **appcatch**: watches Apple Configurator's container and copies out each IPA it downloads, with icons and metadata read from the archive.
 - **panicroom**: reads `.ips`, `.crash` and `.panic` files, merges duplicates into issues, and shows a dashboard. It can also pull logs from a connected iPhone.
 
 ## Repository layout and releases
