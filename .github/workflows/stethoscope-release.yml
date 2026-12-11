@@ -1,0 +1,67 @@
+name: Build and release stethoscope
+
+on:
+  push:
+    tags:
+      - "stethoscope-v[0-9]*.[0-9]*.[0-9]*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: macos-15
+
+    steps:
+      - name: Check out the tagged source
+        uses: actions/checkout@v6
+
+      - name: Validate the release tag
+        id: version
+        shell: bash
+        run: |
+          version="$(<stethoscope/VERSION)"
+          if [[ ! "${GITHUB_REF_NAME}" =~ ^stethoscope-v([0-9]+\.[0-9]+\.[0-9]+)$ ]]; then
+            echo "Release tags must use stethoscope-vMAJOR.MINOR.PATCH." >&2
+            exit 1
+          fi
+          if [[ "${version}" != "${BASH_REMATCH[1]}" ]]; then
+            echo "stethoscope/VERSION must match the release tag (${BASH_REMATCH[1]})." >&2
+            exit 1
+          fi
+          echo "number=${version}" >> "$GITHUB_OUTPUT"
+
+      - name: Build the app
+        working-directory: stethoscope
+        shell: bash
+        run: |
+          swift test
+          ./scripts/build-app.sh
+
+      - name: Package the release asset
+        env:
+          VERSION: ${{ steps.version.outputs.number }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive="stethoscope-${VERSION}-macos.zip"
+          mkdir -p dist
+          ditto -c -k --keepParent "stethoscope/build/Stethoscope.app" "dist/${archive}"
+          cd dist
+          shasum -a 256 "${archive}" > "${archive}.sha256"
+
+      - name: Publish the GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.version.outputs.number }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if gh release view "${GITHUB_REF_NAME}" >/dev/null 2>&1; then
+            gh release upload "${GITHUB_REF_NAME}" dist/* --clobber
+          else
+            gh release create "${GITHUB_REF_NAME}" dist/* \
+              --generate-notes \
+              --title "stethoscope v${VERSION}" \
+              --verify-tag
+          fi

@@ -555,7 +555,7 @@ final class AppCatchWatcher: ObservableObject {
     @Published private(set) var outputDirectory: URL
 
     private let fileManager = FileManager.default
-    private static let copyQueue = DispatchQueue(label: "devplaceholder.appcatch.copy", qos: .utility)
+    private static let copyQueue = DispatchQueue(label: "me.chichou.AppCatch.copy", qos: .utility)
 
 #if DEBUG
     private let logger = Logger(

@@ -16,7 +16,7 @@ cat > "$APP/Contents/Info.plist" <<PLIST
 <dict>
   <key>CFBundleName</key><string>PanicRoom</string>
   <key>CFBundleDisplayName</key><string>PanicRoom</string>
-  <key>CFBundleIdentifier</key><string>dev.panicroom.PanicRoom</string>
+  <key>CFBundleIdentifier</key><string>me.chichou.PanicRoom</string>
   <key>CFBundleExecutable</key><string>PanicRoom</string>
   <key>CFBundleIconFile</key><string>AppIcon.icns</string>
   <key>CFBundlePackageType</key><string>APPL</string>
