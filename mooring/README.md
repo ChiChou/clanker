@@ -1,17 +1,14 @@
 # Mooring
 
-A macOS menu bar util for managing [iproxy](https://libimobiledevice.org/) instances.
+A macOS menu bar utility for managing [iproxy](https://libimobiledevice.org/) instances.
 
-![](images/menu.png)
+<img src="images/menu.png" width="326" alt="Mooring menu bar popover">
 
 ## Features
 
-- Create new iproxy port forwarding instances
-- View all running iproxy processes
-- Stop instances with one click
-- Target specific devices by UDID
-- USB and network connection modes
-- iproxy and its dependencies are bundled — no Homebrew install needed at runtime
+- Create and stop iproxy port forwards with one click
+- Target a device by UDID, over USB or the network
+- iproxy and its dependencies are bundled, so no Homebrew install is needed
 
 ## Build from Source
 
