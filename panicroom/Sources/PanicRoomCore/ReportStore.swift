@@ -28,7 +28,10 @@ public final class ReportStore: @unchecked Sendable {
 
     public static var defaultDirectory: URL {
         let base = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
-        let dir = base.appendingPathComponent("PanicRoom", isDirectory: true)
+        var dir = base.appendingPathComponent("PanicRoom", isDirectory: true)
+        if let custom = ProcessInfo.processInfo.environment["PANICROOM_DATA_DIR"], !custom.isEmpty {
+            dir = URL(fileURLWithPath: custom, isDirectory: true)
+        }
         try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
         return dir
     }
