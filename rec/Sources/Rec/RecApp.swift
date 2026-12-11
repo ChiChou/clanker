@@ -10,7 +10,8 @@ struct RecApp: App {
             MainView()
                 .environmentObject(model)
         }
-        .defaultSize(width: 1040, height: 700)
+        .windowToolbarStyle(.unifiedCompact(showsTitle: false))
+        .defaultSize(width: 1120, height: 720)
         .windowResizability(.contentMinSize)
     }
 }

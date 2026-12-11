@@ -15,21 +15,26 @@ final class RecordingBar {
 
     /// `frame` is the target window in Quartz (top-left origin) coordinates.
     func show(near frame: CGRect) {
-        let size = CGSize(width: 260, height: 44)
+        let size = CGSize(width: 300, height: 44)
         let primaryHeight = NSScreen.screens.first?.frame.height ?? 0
         let window = Geometry.flip(frame, primaryScreenHeight: primaryHeight)
         let screen = NSScreen.screens.first { $0.frame.contains(CGPoint(x: window.midX, y: window.midY)) } ?? NSScreen.main
         let visible = screen?.visibleFrame ?? window
 
-        // Sit just above the window if there is room, otherwise at the top of the screen.
+        // Just above the window, else just below it. A window that fills the screen leaves no
+        // room for either, so the bar goes to the bottom edge, over the part a crop drops first,
+        // rather than over the window's toolbar.
         var origin = CGPoint(x: window.midX - size.width / 2, y: window.maxY + 10)
-        if origin.y + size.height > visible.maxY {
-            origin.y = visible.maxY - size.height - 10
+        if origin.y + size.height > visible.maxY - 10 {
+            origin.y = window.minY - size.height - 10
+            if origin.y < visible.minY + 10 {
+                origin.y = visible.minY + 10
+            }
         }
-        origin.x = min(max(origin.x, visible.minX + 10), visible.maxX - size.width - 10)
+        let rect = Geometry.clamp(CGRect(origin: origin, size: size), into: visible, margin: 10)
 
         let panel = panel ?? makePanel()
-        panel.setFrame(CGRect(origin: origin, size: size), display: true)
+        panel.setFrame(rect, display: true)
         panel.orderFrontRegardless()
         self.panel = panel
     }
@@ -80,10 +85,18 @@ private struct RecordingBarView: View {
                     Text(elapsed(from: since, to: context.date))
                         .font(.system(size: 14, weight: .semibold).monospacedDigit())
                 }
-                Text(model.preset.name)
-                    .font(.system(size: 11))
-                    .foregroundStyle(Theme.muted)
-                    .lineLimit(1)
+                if model.outOfFrame {
+                    Label("Out of frame", systemImage: "exclamationmark.triangle.fill")
+                        .font(.system(size: 11, weight: .medium))
+                        .foregroundStyle(Theme.warn)
+                        .lineLimit(1)
+                        .help("None of the app's windows is in the recorded area, so the video is black. Move the window back, or stop and record again.")
+                } else {
+                    Text(model.preset.name)
+                        .font(.system(size: 11))
+                        .foregroundStyle(Theme.muted)
+                        .lineLimit(1)
+                }
                 Spacer()
                 Button {
                     model.stopRecording()

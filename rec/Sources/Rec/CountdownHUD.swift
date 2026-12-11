@@ -20,7 +20,11 @@ final class CountdownHUD {
         let state = CountdownState(number: number, warning: warning)
         let content = FirstMouseHostingView(rootView: CountdownBadge(state: state, onCancel: onCancel))
         let primaryHeight = NSScreen.screens.first?.frame.height ?? 0
-        let target = Geometry.centered(content.fittingSize, in: Geometry.flip(frame, primaryScreenHeight: primaryHeight))
+        let window = Geometry.flip(frame, primaryScreenHeight: primaryHeight)
+        let screen = NSScreen.screens.first { $0.frame.contains(CGPoint(x: window.midX, y: window.midY)) } ?? NSScreen.main
+        // Centered on the window, but a small window near a screen edge would push it off screen.
+        let target = Geometry.clamp(Geometry.centered(content.fittingSize, in: window),
+                                    into: screen?.visibleFrame ?? window, margin: 10)
 
         let panel = FloatingPanel(contentRect: target, styleMask: [.borderless, .nonactivatingPanel], backing: .buffered, defer: false)
         panel.level = .screenSaver

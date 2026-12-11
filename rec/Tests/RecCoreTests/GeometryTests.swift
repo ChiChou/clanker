@@ -49,7 +49,15 @@ import Testing
 
 @Test func cropToWide() {
     let rect = Geometry.crop(CGSize(width: 960, height: 960), toAspect: 16.0 / 9.0)
-    #expect(rect == CGRect(x: 0, y: 210, width: 960, height: 540))
+    #expect(rect == CGRect(x: 0, y: 0, width: 960, height: 540))
+}
+
+@Test func clampKeepsRectOnScreen() {
+    let screen = CGRect(x: 0, y: 0, width: 1800, height: 1130)
+    let offLeft = Geometry.clamp(CGRect(x: -19, y: 200, width: 300, height: 242), into: screen, margin: 10)
+    #expect(offLeft == CGRect(x: 10, y: 200, width: 300, height: 242))
+    let offBottomRight = Geometry.clamp(CGRect(x: 1700, y: 1000, width: 300, height: 242), into: screen)
+    #expect(offBottomRight == CGRect(x: 1500, y: 888, width: 300, height: 242))
 }
 
 @Test func presetLabels() {

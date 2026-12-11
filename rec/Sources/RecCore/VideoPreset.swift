@@ -23,6 +23,17 @@ public struct VideoPreset: Identifiable, Hashable, Sendable {
 
     public var sizeLabel: String { "\(width)×\(height)" }
 
+    /// A name short enough for a compact picker.
+    public var shortName: String {
+        switch id {
+        case "youtube-4k": "4K"
+        case "youtube-hd": "HD"
+        case "twitter": "X"
+        case "reels-hd": "Reels"
+        default: name
+        }
+    }
+
     public static let youtube4K = VideoPreset(id: "youtube-4k", name: "YouTube 4K", width: 3840, height: 2160)
     public static let youtubeHD = VideoPreset(id: "youtube-hd", name: "YouTube HD", width: 1920, height: 1080)
     public static let twitter = VideoPreset(id: "twitter", name: "X / Twitter", width: 1280, height: 720)

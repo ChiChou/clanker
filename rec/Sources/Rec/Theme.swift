@@ -22,6 +22,51 @@ struct SectionTitle: View {
     }
 }
 
+/// A titled group in the right-hand pane: a small heading over a rounded card.
+struct InspectorSection<Content: View>: View {
+    let title: String
+    var padding: CGFloat = 4
+    @ViewBuilder let content: Content
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            SectionTitle(title: title).padding(.leading, 4)
+            VStack(spacing: 0) { content }
+                .padding(padding)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .background(Theme.panel, in: RoundedRectangle(cornerRadius: 10))
+                .overlay(RoundedRectangle(cornerRadius: 10).strokeBorder(Theme.separator))
+        }
+    }
+}
+
+/// A hairline between rows of an `InspectorSection`.
+struct RowDivider: View {
+    var body: some View {
+        Theme.separator.frame(height: 1).padding(.horizontal, 8)
+    }
+}
+
+/// A short message under the panel's buttons: a warning, or what the last action did.
+struct Callout: View {
+    let text: String
+
+    var body: some View {
+        Label {
+            Text(text)
+                .fixedSize(horizontal: false, vertical: true)
+                .textSelection(.enabled)
+        } icon: {
+            Image(systemName: "info.circle.fill").foregroundStyle(Theme.muted)
+        }
+        .font(.system(size: 11))
+        .foregroundStyle(Theme.text.opacity(0.85))
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(10)
+        .background(Theme.panel, in: RoundedRectangle(cornerRadius: 8))
+    }
+}
+
 struct AppIcon: View {
     let item: WindowItem
     let size: CGFloat

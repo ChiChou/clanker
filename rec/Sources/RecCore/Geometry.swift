@@ -44,15 +44,24 @@ public enum Geometry {
         return CGSize(width: (size.height * ratio).rounded(.up), height: size.height)
     }
 
-    /// Largest rect with the given aspect ratio centered inside a box of `size`, in the box's own coordinates.
+    /// Largest rect with the given aspect ratio inside a box of `size`, in the box's own coordinates
+    /// (top-left origin). It is centered horizontally but kept at the top, because a window's title
+    /// bar and toolbar matter more in a demo than whatever is at its bottom edge.
     public static func crop(_ size: CGSize, toAspect ratio: CGFloat) -> CGRect {
-        let cropped: CGSize
         if size.width / size.height > ratio {
-            cropped = CGSize(width: (size.height * ratio).rounded(.down), height: size.height)
-        } else {
-            cropped = CGSize(width: size.width, height: (size.width / ratio).rounded(.down))
+            let width = (size.height * ratio).rounded(.down)
+            return CGRect(x: ((size.width - width) / 2).rounded(.down), y: 0, width: width, height: size.height)
         }
-        return centered(cropped, in: CGRect(origin: .zero, size: size))
+        return CGRect(x: 0, y: 0, width: size.width, height: (size.width / ratio).rounded(.down))
+    }
+
+    /// `rect` moved, not resized, so it lies inside `bounds` with `margin` to spare where it fits.
+    public static func clamp(_ rect: CGRect, into bounds: CGRect, margin: CGFloat = 0) -> CGRect {
+        let inner = bounds.insetBy(dx: margin, dy: margin)
+        var r = rect
+        r.origin.x = max(inner.minX, min(r.minX, inner.maxX - r.width))
+        r.origin.y = max(inner.minY, min(r.minY, inner.maxY - r.height))
+        return r
     }
 
     public static func aspectMatches(_ size: CGSize, _ target: CGSize, tolerance: CGFloat = 0.01) -> Bool {

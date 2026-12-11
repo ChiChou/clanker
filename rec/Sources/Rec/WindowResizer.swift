@@ -12,7 +12,8 @@ enum ResizeError: LocalizedError {
         switch self {
         case .accessibilityDenied: "Accessibility permission is required to resize other apps' windows."
         case .windowNotFound: "Could not find the window through Accessibility."
-        case .failed(let code): "The app refused to resize the window (AXError \(code.rawValue))."
+        case .failed(.cannotComplete): "The app didn't respond to the resize. Try again in a moment."
+        case .failed: "The app doesn't allow this window to be resized."
         }
     }
 }
