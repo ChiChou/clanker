@@ -2,52 +2,55 @@
 
 A small collection of utilities and apps for macOS and the terminal, written with AI assistance.
 
-## Projects
+## Command-line tools
 
-| Project | What it does | Kind | Stack | Install |
-|---|---|---|---|---|
-| [airdrop](airdrop/) | Send files over AirDrop from the command line | CLI | Objective-C | `brew install chichou/tap/airdrop` |
-| [qr](qr/) | Render QR codes as bitmaps right in the terminal | CLI | C | `brew install chichou/tap/qr` |
-| [mooring](mooring/) | Manage [iproxy](https://libimobiledevice.org/) instances from the menu bar | Menu bar app | Swift / Xcode | [Build from source](mooring/) |
-| [rec](rec/) | Record a single window as a demo video sized for YouTube, X, TikTok and Reels | macOS app | Swift / SwiftPM | [Build from source](rec/) |
-| [panicroom](panicroom/) | Analyze iOS crash logs with grouping, search and symbolication | macOS app | Swift / SwiftPM | [Build from source](panicroom/) |
-| [appcatch](appcatch/) | Catch IPA files that Apple Configurator downloads and keep local copies | macOS app | Swift / Xcode | [Build from source](appcatch/) |
+### [airdrop](airdrop/)
 
-The macOS apps will join the Homebrew tap once notarization is set up.
+Share files and URLs with Apple devices through AirDrop. Objective-C.
 
-## Mooring
+```sh
+brew install chichou/tap/airdrop
+```
+
+### [qr](qr/)
+
+A tiny dependency-free C tool that draws QR codes right in the terminal, using iTerm2 inline images or the kitty graphics protocol.
+
+```sh
+brew install chichou/tap/qr
+```
+
+## macOS apps
+
+The apps are built from source for now. They will join the Homebrew tap once notarization is set up.
+
+### [mooring](mooring/)
+
+A menu bar utility for managing [iproxy](https://libimobiledevice.org/) instances, with iproxy bundled. Swift, Xcode.
 
 <img src="mooring/images/menu.png" width="326" alt="Mooring menu bar popover">
 
-Create and stop `iproxy` port forwards with one click, target a device by UDID, and choose USB or network mode. `iproxy` is bundled, so no Homebrew install is needed at runtime.
+### [rec](rec/)
 
-## Rec
+Record a single window as a demo video. Instant mode saves a ready-to-post video for YouTube, X, TikTok or Reels; Studio mode keeps the full recording so you can add zooms and render again later. Swift, SwiftPM.
 
 <img src="rec/images/screenshot.png" width="720" alt="Rec window picker with Instant and Studio modes">
 
-Pick a window and record it. Instant mode saves a video cropped for YouTube, X, TikTok or Reels. Studio mode keeps the full recording with mouse data, so you can add zooms and render again later.
+### [panicroom](panicroom/)
 
-## PanicRoom
+Analyze iOS crash logs: duplicates are merged into issues, with search, a dashboard and symbolication. Swift, SwiftPM.
 
 <img src="panicroom/images/dashboard.png" width="720" alt="PanicRoom dashboard with synthetic sample data">
 
-## AppCatch
+### [appcatch](appcatch/)
+
+Catch the IPA files Apple Configurator downloads and keep local copies, with icons and metadata read from the archive. Swift, Xcode.
 
 <img src="appcatch/images/screenshot.png" width="720" alt="AppCatch showing a copied IPA and its context menu">
 
-## More about each project
+## Releases
 
-- **airdrop**: invoke AirDrop from the command line.
-- **qr**: a tiny dependency-free C tool. It draws QR codes with iTerm2 inline images or the kitty graphics protocol, on macOS, Linux and Windows Terminal.
-- **rec**: record one window as a demo video, ready to post or edited later in Studio mode.
-- **appcatch**: watches Apple Configurator's container and copies out each IPA it downloads, with icons and metadata read from the archive.
-- **panicroom**: reads `.ips`, `.crash` and `.panic` files, merges duplicates into issues, and shows a dashboard. It can also pull logs from a connected iPhone.
-
-## Repository layout and releases
-
-Each project has its own top-level folder with a README and a `VERSION` file.
-
-Every project has a workflow at `.github/workflows/<project>-release.yml`. It runs only when you push a tag named `<project>-vMAJOR.MINOR.PATCH`: it builds the project and publishes a GitHub release. The tag must match the project's `VERSION`. Homebrew formulae live in [ChiChou/homebrew-tap](https://github.com/ChiChou/homebrew-tap).
+Each project has its own folder with a README and a `VERSION` file. Pushing a tag named `<project>-vMAJOR.MINOR.PATCH` runs `.github/workflows/<project>-release.yml`, which builds the project and publishes a GitHub release. The tag must match the project's `VERSION`. Homebrew formulae live in [ChiChou/homebrew-tap](https://github.com/ChiChou/homebrew-tap).
 
 ## Disclaimer
 
