@@ -20,6 +20,12 @@ The macOS apps will join the Homebrew tap once notarization is set up.
 
 Create and stop `iproxy` port forwards with one click, target a device by UDID, and choose USB or network mode. `iproxy` is bundled, so no Homebrew install is needed at runtime.
 
+## Rec
+
+<img src="rec/images/screenshot.png" width="720" alt="Rec window picker with Instant and Studio modes">
+
+Pick a window and record it. Instant mode saves a video cropped for YouTube, X, TikTok or Reels. Studio mode keeps the full recording with mouse data, so you can add zooms and render again later.
+
 ## PanicRoom
 
 <img src="panicroom/images/dashboard.png" width="720" alt="PanicRoom dashboard with synthetic sample data">
@@ -35,7 +41,7 @@ Create and stop `iproxy` port forwards with one click, target a device by UDID, 
 
 Each project has its own top-level folder with a README and a `VERSION` file.
 
-Every project has a workflow at `.github/workflows/<project>-release.yml`. It builds on changes under the project's folder. It publishes a GitHub release when you push a tag named `<project>-vMAJOR.MINOR.PATCH`, and the tag must match the project's `VERSION`. Homebrew formulae live in [ChiChou/homebrew-tap](https://github.com/ChiChou/homebrew-tap).
+Every project has a workflow at `.github/workflows/<project>-release.yml`. It runs only when you push a tag named `<project>-vMAJOR.MINOR.PATCH`: it builds the project and publishes a GitHub release. The tag must match the project's `VERSION`. Homebrew formulae live in [ChiChou/homebrew-tap](https://github.com/ChiChou/homebrew-tap).
 
 ## Disclaimer
 

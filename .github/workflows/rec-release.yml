@@ -2,17 +2,8 @@ name: Build and release rec
 
 on:
   push:
-    branches:
-      - main
     tags:
       - "rec-v[0-9]*.[0-9]*.[0-9]*"
-    paths:
-      - "rec/**"
-      - ".github/workflows/rec-release.yml"
-  pull_request:
-    paths:
-      - "rec/**"
-      - ".github/workflows/rec-release.yml"
 
 permissions:
   contents: write
@@ -30,15 +21,13 @@ jobs:
         shell: bash
         run: |
           version="$(<rec/VERSION)"
-          if [[ "${GITHUB_REF}" == refs/tags/* ]]; then
-            if [[ ! "${GITHUB_REF_NAME}" =~ ^rec-v([0-9]+\.[0-9]+\.[0-9]+)$ ]]; then
-              echo "Release tags must use rec-vMAJOR.MINOR.PATCH." >&2
-              exit 1
-            fi
-            if [[ "${version}" != "${BASH_REMATCH[1]}" ]]; then
-              echo "rec/VERSION must match the release tag (${BASH_REMATCH[1]})." >&2
-              exit 1
-            fi
+          if [[ ! "${GITHUB_REF_NAME}" =~ ^rec-v([0-9]+\.[0-9]+\.[0-9]+)$ ]]; then
+            echo "Release tags must use rec-vMAJOR.MINOR.PATCH." >&2
+            exit 1
+          fi
+          if [[ "${version}" != "${BASH_REMATCH[1]}" ]]; then
+            echo "rec/VERSION must match the release tag (${BASH_REMATCH[1]})." >&2
+            exit 1
           fi
           echo "number=${version}" >> "$GITHUB_OUTPUT"
 
@@ -50,7 +39,6 @@ jobs:
           ./scripts/bundle.sh
 
       - name: Package the release asset
-        if: startsWith(github.ref, 'refs/tags/')
         env:
           VERSION: ${{ steps.version.outputs.number }}
         shell: bash
@@ -63,7 +51,6 @@ jobs:
           shasum -a 256 "${archive}" > "${archive}.sha256"
 
       - name: Publish the GitHub release
-        if: startsWith(github.ref, 'refs/tags/')
         env:
           GH_TOKEN: ${{ github.token }}
           VERSION: ${{ steps.version.outputs.number }}

@@ -2,17 +2,8 @@ name: Build and release airdrop
 
 on:
   push:
-    branches:
-      - main
     tags:
       - "airdrop-v[0-9]*.[0-9]*.[0-9]*"
-    paths:
-      - "airdrop/**"
-      - ".github/workflows/airdrop-release.yml"
-  pull_request:
-    paths:
-      - "airdrop/**"
-      - ".github/workflows/airdrop-release.yml"
 
 permissions:
   contents: write
@@ -26,7 +17,6 @@ jobs:
         uses: actions/checkout@v6
 
       - name: Validate the release tag
-        if: startsWith(github.ref, 'refs/tags/')
         id: version
         shell: bash
         run: |
@@ -42,7 +32,6 @@ jobs:
           sh airdrop/Tests/smoke-test.sh "$(pwd)/airdrop/build/airdrop"
 
       - name: Package the Homebrew release asset
-        if: startsWith(github.ref, 'refs/tags/')
         env:
           VERSION: ${{ steps.version.outputs.number }}
         shell: bash
@@ -56,7 +45,6 @@ jobs:
           shasum -a 256 "${archive}" > "${archive}.sha256"
 
       - name: Publish the GitHub release
-        if: startsWith(github.ref, 'refs/tags/')
         env:
           GH_TOKEN: ${{ github.token }}
         shell: bash
