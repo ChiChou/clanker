@@ -73,19 +73,22 @@ private struct Ruler: View {
     let scale: CGFloat
 
     var body: some View {
-        let step = [0.5, 1, 2, 5, 10, 15, 30, 60].first { $0 * scale >= 56 } ?? 120
+        let steps: [Double] = [0.5, 1, 2, 5, 10, 15, 30, 60]
+        let step: Double = steps.first { CGFloat($0) * scale >= 56 } ?? 120
         Canvas { context, size in
-            var t = 0.0
+            let height: CGFloat = size.height
+            var t: Double = 0
             while t <= duration + 0.0001 {
-                let x = t * scale
-                context.fill(Path(CGRect(x: x, y: size.height - 6, width: 1, height: 6)), with: .color(Theme.muted.opacity(0.6)))
+                let x: CGFloat = CGFloat(t) * scale
+                context.fill(Path(CGRect(x: x, y: height - 6, width: 1, height: 6)), with: .color(Theme.muted.opacity(0.6)))
+                let labelPoint = CGPoint(x: x + 3, y: height / 2 - 2)
                 context.draw(
                     Text(rulerLabel(t)).font(.system(size: 10).monospacedDigit()).foregroundStyle(Theme.muted),
-                    at: CGPoint(x: x + 3, y: size.height / 2 - 2), anchor: .leading
+                    at: labelPoint, anchor: .leading
                 )
-                let minor = step / 2
-                if minor * scale >= 14, t + minor <= duration {
-                    context.fill(Path(CGRect(x: (t + minor) * scale, y: size.height - 3, width: 1, height: 3)),
+                let minor: Double = step / 2
+                if CGFloat(minor) * scale >= 14, t + minor <= duration {
+                    context.fill(Path(CGRect(x: CGFloat(t + minor) * scale, y: height - 3, width: 1, height: 3)),
                                  with: .color(Theme.muted.opacity(0.35)))
                 }
                 t += step
