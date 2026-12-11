@@ -6,7 +6,6 @@ let package = Package(
     platforms: [.macOS(.v14)],
     products: [
         .executable(name: "PanicRoom", targets: ["PanicRoom"]),
-        .executable(name: "panicroom-cli", targets: ["PanicRoomCLI"]),
         .library(name: "PanicRoomCore", targets: ["PanicRoomCore"]),
     ],
     targets: [
@@ -16,10 +15,6 @@ let package = Package(
         ),
         .executableTarget(
             name: "PanicRoom",
-            dependencies: ["PanicRoomCore"]
-        ),
-        .executableTarget(
-            name: "PanicRoomCLI",
             dependencies: ["PanicRoomCore"]
         ),
         .testTarget(

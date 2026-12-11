@@ -12,7 +12,6 @@ _Screenshot uses synthetic sample logs._
 - Merges duplicates and groups reports into issues by signature
 - Filters, full-text search (SQLite FTS5) and a dashboard with automatic insights
 - Symbolication against dSYMs, `.xcarchive` bundles and Xcode device symbols
-- A CLI, `panicroom-cli`, sharing the same core library
 
 ## Build
 
@@ -27,7 +26,6 @@ open build/PanicRoom.app
 
 - `Sources/PanicRoomCore`: parser, signatures, analytics, SQLite store, symbolicator
 - `Sources/PanicRoom`: SwiftUI app
-- `Sources/PanicRoomCLI`: command-line front end
 - `Tests/PanicRoomCoreTests`: unit tests
 
 The index lives in `~/Library/Application Support/PanicRoom/`; set `PANICROOM_DATA_DIR` to move it.

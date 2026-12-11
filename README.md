@@ -10,7 +10,7 @@ A small collection of utilities and apps for macOS and the terminal, written wit
 | [qr](qr/) | Render QR codes as bitmaps right in the terminal | CLI | C | `brew install chichou/tap/qr` |
 | [mooring](mooring/) | Manage [iproxy](https://libimobiledevice.org/) instances from the menu bar | Menu bar app | Swift / Xcode | [Build from source](mooring/) |
 | [rec](rec/) | Record a single window as a demo video sized for YouTube, X, TikTok and Reels | macOS app | Swift / SwiftPM | [Build from source](rec/) |
-| [panicroom](panicroom/) | Analyze iOS crash logs with grouping, search and symbolication | macOS app + CLI | Swift / SwiftPM | [Build from source](panicroom/) |
+| [panicroom](panicroom/) | Analyze iOS crash logs with grouping, search and symbolication | macOS app | Swift / SwiftPM | [Build from source](panicroom/) |
 
 The macOS apps will join the Homebrew tap once notarization is set up.
 
