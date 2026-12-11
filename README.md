@@ -48,6 +48,12 @@ Catch the IPA files Apple Configurator downloads and keep local copies, with ico
 
 <img src="appcatch/images/screenshot.png" width="720" alt="AppCatch showing a copied IPA and its context menu">
 
+### [handlers](handlers/)
+
+Enumerate URL schemes, file associations, app extensions and launch agents with their icon, bundle, path and code signature, separate Apple from third-party apps, flag stale registrations, unsigned handlers and hijacked defaults, and clean up what removed apps leave behind. Swift, SwiftPM.
+
+<img src="handlers/images/screenshot.png" width="720" alt="Handlers showing app extensions grouped by app">
+
 ## Releases
 
 Each project has its own folder with a README and a `VERSION` file. Pushing a tag named `<project>-vMAJOR.MINOR.PATCH` runs `.github/workflows/<project>-release.yml`, which builds the project and publishes a GitHub release. The tag must match the project's `VERSION`. Homebrew formulae live in [ChiChou/homebrew-tap](https://github.com/ChiChou/homebrew-tap).
