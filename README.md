@@ -6,7 +6,7 @@ A small collection of utilities and apps for macOS and the terminal, written wit
 
 ### [airdrop](airdrop/)
 
-Share files and URLs with Apple devices through AirDrop. Objective-C.
+Share files and URLs with Apple devices through AirDrop.
 
 ```sh
 brew install chichou/tap/airdrop
@@ -26,31 +26,31 @@ The apps are built from source for now. They will join the Homebrew tap once not
 
 ### [mooring](mooring/)
 
-A menu bar utility for managing [iproxy](https://libimobiledevice.org/) instances, with iproxy bundled. Swift, Xcode.
+A menu bar utility for managing [iproxy](https://libimobiledevice.org/) instances, with iproxy bundled.
 
 <img src="mooring/images/menu.png" width="326" alt="Mooring menu bar popover">
 
 ### [rec](rec/)
 
-Record a single window as a demo video. Instant mode saves a ready-to-post video for YouTube, X, TikTok or Reels; Studio mode keeps the full recording so you can add zooms and render again later. Swift, SwiftPM.
+Record a single window as a demo video. Instant mode saves a ready-to-post video for YouTube, X, TikTok or Reels; Studio mode keeps the full recording so you can add zooms and render again later.
 
 <img src="rec/images/screenshot.png" width="720" alt="Rec window picker with Instant and Studio modes">
 
 ### [panicroom](panicroom/)
 
-Analyze iOS crash logs: duplicates are merged into issues, with search, a dashboard and symbolication. Swift, SwiftPM.
+Analyze iOS crash logs: duplicates are merged into issues, with search, a dashboard and symbolication.
 
 <img src="panicroom/images/dashboard.png" width="720" alt="PanicRoom dashboard with synthetic sample data">
 
 ### [appcatch](appcatch/)
 
-Catch the IPA files Apple Configurator downloads and keep local copies, with icons and metadata read from the archive. Swift, Xcode.
+Catch the IPA files Apple Configurator downloads and keep local copies, with icons and metadata read from the archive.
 
 <img src="appcatch/images/screenshot.png" width="720" alt="AppCatch showing a copied IPA and its context menu">
 
 ### [stethoscope](stethoscope/)
 
-Inspect how a Mac is wired: URL schemes and file associations with the app that really opens them, app extensions, login items, launch agents and daemons, plug-ins loaded into system processes, installer packages, hand-trusted certificates, network overrides and configuration profiles. Separates Apple from third-party code, flags stale registrations, unsigned handlers and hijacked defaults, and removes only what it can prove is orphaned. Swift, SwiftPM.
+Inspect how a Mac is wired: URL schemes and file associations with the app that really opens them, app extensions, login items, launch agents and daemons, plug-ins loaded into system processes, installer packages, hand-trusted certificates, network overrides and configuration profiles. Separates Apple from third-party code, flags stale registrations, unsigned handlers and hijacked defaults, and removes only what it can prove is orphaned.
 
 <img src="stethoscope/images/screenshot.png" width="720" alt="Stethoscope showing the App Store inspector with its URL schemes">
 
