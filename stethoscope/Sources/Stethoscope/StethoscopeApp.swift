@@ -136,7 +136,7 @@ struct ContentView: View {
                     .help("Read the Launch Services database again")
             }
             ToolbarItem {
-                Button { model.export() } label: { Label("Export", systemImage: "square.and.arrow.up") }
+                Button { model.export() } label: { Label("Export JSON", systemImage: "square.and.arrow.down") }
                     .disabled(model.snapshot.apps.isEmpty)
                     .help("Export everything as JSON")
             }
