@@ -20,5 +20,3 @@ make universal  # Apple silicon + Intel
 make test
 sudo make install
 ```
-
-Releases are published from tags named `airdrop-vMAJOR.MINOR.PATCH`.

@@ -22,10 +22,4 @@ Requires macOS 14+ and Xcode (Swift 6 toolchain). Device import needs `brew inst
 open build/PanicRoom.app
 ```
 
-## Layout
-
-- `Sources/PanicRoomCore`: parser, signatures, analytics, SQLite store, symbolicator
-- `Sources/PanicRoom`: SwiftUI app
-- `Tests/PanicRoomCoreTests`: unit tests
-
 The index lives in `~/Library/Application Support/PanicRoom/`; set `PANICROOM_DATA_DIR` to move it.

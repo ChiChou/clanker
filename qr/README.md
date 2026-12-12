@@ -15,5 +15,3 @@ cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
 cmake --build build
 ctest --test-dir build --output-on-failure
 ```
-
-Releases are published from tags named `qr-vMAJOR.MINOR.PATCH`, with prebuilt macOS universal and Linux x86_64 archives.

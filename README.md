@@ -50,14 +50,10 @@ Catch the IPA files Apple Configurator downloads and keep local copies, with ico
 
 ### [stethoscope](stethoscope/)
 
-Inspect how a Mac is wired: URL schemes and file associations with the app that really opens them, app extensions, login items, launch agents and daemons, plug-ins loaded into system processes, installer packages, hand-trusted certificates, network overrides and configuration profiles. Separates Apple from third-party code, flags stale registrations, unsigned handlers and hijacked defaults, and removes only what it can prove is orphaned.
+See how a Mac is wired: which app opens each URL scheme and file type, what runs at login, what loads into system processes, and which certificates, profiles and network overrides are in place.
 
 <img src="stethoscope/images/screenshot.png" width="720" alt="Stethoscope showing the App Store inspector with its URL schemes">
 
-## Releases
-
-Each project has its own folder with a README and a `VERSION` file. Pushing a tag named `<project>-vMAJOR.MINOR.PATCH` runs `.github/workflows/<project>-release.yml`, which builds the project and publishes a GitHub release. The tag must match the project's `VERSION`. Homebrew formulae live in [ChiChou/homebrew-tap](https://github.com/ChiChou/homebrew-tap).
-
 ## Disclaimer
 
-The code in this repository was generated with assistance from AI tools. It is provided "as is", without guarantees of correctness, security, reliability, or fitness for any particular purpose. Review and test it carefully before use, especially in production or safety-critical environments. Use it at your own risk.
+Provided as is, without warranty. Review the code before relying on it.
